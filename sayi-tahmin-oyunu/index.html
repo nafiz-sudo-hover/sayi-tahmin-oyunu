@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayı Tahmin</title>
+    <style>
+        body{
+            font-family: sans-serif;
+            display: flex;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        input {
+            padding: 10px;
+            width: 60px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        button{
+            padding: 10px 20px;
+            background-color: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #a29bfe;
+        }
+        #mesaj{
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            min-height: 20px;
+        }
+        .istatistik{
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+</style>
+</head>
+<body>
+    <div class="kart">
+        <h2>Sayı Tahmin Oyunu</h2>
+        <p>1-10 arası bir sayı tuttum!</p>
+
+        <input type="number" id="tahminInput" placeholder="?">
+        <br>
+        <button onclick="kontrolEt()">Tahmin Et</button>
+        
+        <div id="mesaj">Bol Şanslar</div>
+
+        <div class="istatistik"></div>
+        <div>Kalan Hak: <span id="hakGosterge">5</span></div>
+        <div>Skor: <span id="skorGosterge">0</span></div>
+    </div>
+</div>
+
+<script>
+        // Başlangıç Değerleri
+    var gizliSayi = Math.floor(Math.random() * 10) +1;
+    var hak = 5;
+    var skor = 0;
+
+    function kontrolEt(){
+        var input = document.getElementById("tahminInput");
+        var tahmin = Number(input.value);
+        var mesajAlani = document.getElementById("mesaj");
+        var hakAlani = document.getElementById("hakGosterge");
+        var skorAlani = document.getElementById("skorGosterge");
+
+           // 1. Durum: Doğru Tahmin
+        if(tahmin === gizliSayi){
+            skor++;
+            skorAlani.innerText = skor;
+            mesajAlani.innerText = "TEBRİKLER! Yeni sayı tuttum.";
+            mesajAlani.style.backgroundColor = "#55efc4";
+
+            // Sayıyı sıfırla ve hakkı yenile (opsiyonel)
+            gizliSayi = Math.floor(Math.random() * 10) +1;
+            hak = 5;
+            hakAlani.innerText = hak;
+        }  
+             // 2. Durum: Yanlış Tahmin
+        else{
+            hak--;
+            hakAlani.innerText = hak;
+            
+            if (hak > 0){
+                if (tahmin > gizliSayi){
+                    mesajAlani.innerText = "Daha KÜÇÜK bir sayıııı!!"
+                    mesajAlani.style.backgroundColor = "#ff7675";
+                }else{
+                    mesajAlani.innerText = "Daha BÜYÜK bir sayııııııı!!!!";
+                    mesajAlani.style.backgroundColor = "#74b9ff"
+                }
+            }
+               // 3. Durum: Hak Bitti
+            else{
+                mesajAlani.innerText = "OYUN BİTTİ! Doğru cevap: " + gizliSayi;
+                mesajAlani.style.backgroundColor = "#636e72";
+                mesajAlani.style.color = "white";
+                // Buton Pasifleştirme
+                document.querySelector("button").disabled = true;
+            }
+        }
+        input.value = ""; // Her tahminden sonra kutuyu boşalt
+        input.focus();    // Kutuyu tekrar seçili yap
+    }
+</script>
+    
+</body>
+</html>
